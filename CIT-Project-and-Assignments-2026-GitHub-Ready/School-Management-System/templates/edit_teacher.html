@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Teacher - School Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Edit Teacher</h1>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/teachers">Teachers</a>
+        <a href="/attendance">Attendance</a>
+        <a href="/results">Results</a>
+    </nav>
+
+    <div class="student-container">
+
+        <h2>Update Teacher</h2>
+
+        <form method="POST" action="/update_teacher/{{ teacher[0] }}">
+
+            <label>Teacher ID</label>
+            <input
+                type="text"
+                name="teacher_id"
+                value="{{ teacher[1] }}"
+                required
+            >
+
+            <label>Teacher Name</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ teacher[2] }}"
+                required
+            >
+
+            <label>Subject</label>
+            <input
+                type="text"
+                name="subject"
+                value="{{ teacher[3] }}"
+                required
+            >
+
+            <label>Class</label>
+            <input
+                type="text"
+                name="class_name"
+                value="{{ teacher[4] }}"
+                required
+            >
+
+            <button type="submit">Update Teacher</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Result - School Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Edit Result</h1>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/teachers">Teachers</a>
+        <a href="/attendance">Attendance</a>
+        <a href="/results">Results</a>
+    </nav>
+
+    <div class="student-container">
+
+        <h2>Update Result</h2>
+
+        <form method="POST" action="/update_result/{{ result[0] }}">
+
+            <label>Student ID</label>
+            <input
+                type="text"
+                name="student_id"
+                value="{{ result[1] }}"
+                required
+            >
+
+            <label>Subject</label>
+            <input
+                type="text"
+                name="subject"
+                value="{{ result[2] }}"
+                required
+            >
+
+            <label>Marks</label>
+            <input
+                type="number"
+                name="marks"
+                value="{{ result[3] }}"
+                required
+            >
+
+            <label>Total Marks</label>
+            <input
+                type="number"
+                name="total_marks"
+                value="{{ result[4] }}"
+                required
+            >
+
+            <label>Grade</label>
+            <input
+                type="text"
+                name="grade"
+                value="{{ result[5] }}"
+                required
+            >
+
+            <button type="submit">Update Result</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Attendance - School Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Edit Attendance</h1>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/teachers">Teachers</a>
+        <a href="/attendance">Attendance</a>
+        <a href="/results">Results</a>
+    </nav>
+
+    <div class="student-container">
+
+        <h2>Update Attendance</h2>
+
+        <form method="POST" action="/update_attendance/{{ record[0] }}">
+
+            <label>Student ID</label>
+            <input
+                type="text"
+                name="student_id"
+                value="{{ record[1] }}"
+                required
+            >
+
+            <label>Date</label>
+            <input
+                type="date"
+                name="date"
+                value="{{ record[2] }}"
+                required
+            >
+
+            <label>Status</label>
+            <select name="status" required>
+
+                <option value="Present"
+                    {% if record[3] == "Present" %}selected{% endif %}>
+                    Present
+                </option>
+
+                <option value="Absent"
+                    {% if record[3] == "Absent" %}selected{% endif %}>
+                    Absent
+                </option>
+
+            </select>
+
+            <button type="submit">Update Attendance</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Results - School Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Results Management</h1>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/teachers">Teachers</a>
+        <a href="/attendance">Attendance</a>
+        <a href="/results">Results</a>
+    </nav>
+
+    <div class="student-container">
+
+        <h2>Add Result</h2>
+
+        <form method="POST" action="/add_result">
+
+            <label>Student ID</label>
+            <input type="text" name="student_id"
+                   placeholder="Enter Student ID" required>
+
+            <label>Subject</label>
+            <input type="text" name="subject"
+                   placeholder="Enter Subject" required>
+
+            <label>Marks</label>
+            <input type="number" name="marks"
+                   placeholder="Enter Marks" required>
+
+            <label>Total Marks</label>
+            <input type="number" name="total_marks"
+                   placeholder="Enter Total Marks" required>
+
+            <label>Grade</label>
+            <input type="text" name="grade"
+                   placeholder="Enter Grade" required>
+
+            <button type="submit">Add Result</button>
+
+        </form>
+
+        <h2>Result Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student ID</th>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                    <th>Total Marks</th>
+                    <th>Grade</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for result in results %}
+                <tr>
+                    <td>{{ result[0] }}</td>
+                    <td>{{ result[1] }}</td>
+                    <td>{{ result[2] }}</td>
+                    <td>{{ result[3] }}</td>
+                    <td>{{ result[4] }}</td>
+                    <td>{{ result[5] }}</td>
+
+                    <td>
+                        <a href="/edit_result/{{ result[0] }}">
+                            <button type="button">Edit</button>
+                        </a>
+
+                        <a href="/delete_result/{{ result[0] }}">
+                            <button type="button">Delete</button>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>
